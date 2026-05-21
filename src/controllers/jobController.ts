@@ -16,8 +16,9 @@ export const addJob = async (req: AuthRequest, res: Response) => {
         });
         
         res.status(201).json(job);
-    } catch (error) {
-        res.status(500).json({ error: 'Server Error adding job' });
+    } catch (error: any) {
+        console.error("Error in addJob:", error);
+        res.status(500).json({ error: error.message || 'Server Error adding job' });
     }
 };
 
@@ -27,7 +28,8 @@ export const getJobs = async (req: AuthRequest, res: Response) => {
         
         const jobs = await Job.find({ userId: req.user._id });
         res.json(jobs);
-    } catch (error) {
-        res.status(500).json({ error: 'Server Error fetching jobs' });
+    } catch (error: any) {
+        console.error("Error in getJobs:", error);
+        res.status(500).json({ error: error.message || 'Server Error fetching jobs' });
     }
 };
